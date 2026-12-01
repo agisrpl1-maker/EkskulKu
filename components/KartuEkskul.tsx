@@ -8,80 +8,38 @@ type Props = {
 
 export default function KartuEkskul({ ekskul, jumlahPendaftar }: Props) {
   const sisa = ekskul.kuota - jumlahPendaftar;
-  const isPenuh = sisa <= 0;
-  const persentaseTerisi = (jumlahPendaftar / ekskul.kuota) * 100;
+  const laris = sisa > 0 && jumlahPendaftar / ekskul.kuota >= 0.5;
 
   return (
-    <div className="group relative rounded-2xl border border-slate-200 bg-white p-6 shadow-md hover:shadow-2xl transition-all duration-300 flex flex-col justify-between overflow-hidden hover:-translate-y-1">
-      {/* Decorative gradient overlay */}
-      <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-red-500 via-orange-500 to-red-500"></div>
-      
-      <div>
-        <div className="flex items-center justify-between mb-3">
-          <span className="rounded-lg bg-gradient-to-r from-red-500 to-orange-500 px-3 py-1 text-xs font-semibold text-white shadow-md">
-            {ekskul.kategori}
-          </span>
-          {isPenuh && (
-            <span className="rounded-lg bg-red-100 px-2.5 py-1 text-xs font-bold text-red-700 animate-pulse">
-              ⚠️ Penuh
-            </span>
-          )}
-        </div>
-
-        <h3 className="text-xl font-bold text-slate-900 mb-3 group-hover:text-red-600 transition-colors">
-          {ekskul.nama}
-        </h3>
-        
-        <div className="mt-3 text-sm text-slate-600 space-y-2">
-          <div className="flex items-center gap-2">
-            <span className="text-base">📅</span>
-            <p className="font-medium">{ekskul.hari}</p>
-          </div>
-          <div className="flex items-center gap-2">
-            <span className="text-base">⏰</span>
-            <p>Sesi {ekskul.sesi} ({JAM_SESI[ekskul.sesi]})</p>
-          </div>
-          <div className="flex items-center gap-2">
-            <span className="text-base">👨‍🏫</span>
-            <p>
-              <span className="font-semibold text-slate-800">{ekskul.pembina}</span>
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <div className="mt-6 pt-4 border-t border-slate-100">
-        {/* Progress bar */}
-        <div className="mb-3">
-          <div className="flex items-center justify-between text-xs text-slate-600 mb-1">
-            <span className="font-medium">Kapasitas</span>
-            <span className="font-semibold">{jumlahPendaftar}/{ekskul.kuota}</span>
-          </div>
-          <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
-            <div 
-              className={`h-full rounded-full transition-all duration-500 ${
-                isPenuh 
-                  ? 'bg-gradient-to-r from-red-500 to-red-600' 
-                  : 'bg-gradient-to-r from-green-400 to-green-500'
-              }`}
-              style={{ width: `${Math.min(persentaseTerisi, 100)}%` }}
-            />
-          </div>
-        </div>
-
-        <div className="flex items-center justify-between">
-          <p className={`text-sm font-bold ${isPenuh ? "text-red-600" : "text-green-600"}`}>
-            {isPenuh ? "🔴 Penuh" : `✅ ${sisa} tempat tersisa`}
-          </p>
-          
-          <Link
-            href={`/ekskul/${ekskul.id}`}
-            className="rounded-xl bg-gradient-to-r from-red-500 to-orange-500 px-4 py-2 text-sm font-semibold text-white hover:from-red-600 hover:to-orange-600 transition-all shadow-md hover:shadow-lg transform hover:scale-105"
-          >
-            Detail →
-          </Link>
-        </div>
-      </div>
+    <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+      <span className="rounded bg-blue-100 px-2 py-0.5 text-xs text-blue-700 dark:bg-blue-950 dark:text-blue-300">
+        {ekskul.kategori}
+      </span>
+      {laris && (
+        <span className="ml-2 rounded bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-700 dark:bg-amber-950 dark:text-amber-300">
+          Laris
+        </span>
+      )}
+      <h3 className="mt-2 text-lg font-semibold">{ekskul.nama}</h3>
+      <p className="text-sm text-slate-500 dark:text-slate-400">
+        {ekskul.hari} • Sesi {ekskul.sesi} ({JAM_SESI[ekskul.sesi]})
+      </p>
+      <p className="mt-2 font-medium">{ekskul.pembina}</p>
+      <p
+        className={
+          sisa <= 0
+            ? "text-sm text-red-600 dark:text-red-400"
+            : "text-sm text-green-700 dark:text-green-400"
+        }
+      >
+        {sisa <= 0 ? "Kuota Habis" : `Sisa ${sisa} kuota`}
+      </p>
+      <Link
+        href={`/ekskul/${ekskul.id}`}
+        className="mt-3 inline-block rounded bg-blue-600 px-3 py-1.5 text-sm text-white hover:bg-blue-700"
+      >
+        Lihat Detail
+      </Link>
     </div>
   );
 }

@@ -1,7 +1,5 @@
 "use client";
 
-import { useEffect } from "react";
-
 export default function ErrorEkskul({
   error,
   reset,
@@ -9,23 +7,21 @@ export default function ErrorEkskul({
   error: Error & { digest?: string };
   reset: () => void;
 }) {
-  useEffect(() => {
-    console.error(error);
-  }, [error]);
+  const pesan =
+    error instanceof Error ? error.message : "Terjadi kesalahan.";
 
   return (
-    <main className="max-w-md mx-auto mt-20 p-8 text-center rounded-2xl border-2 border-red-200 bg-white shadow-xl">
-      <div className="text-6xl mb-4">⚠️</div>
-      <h2 className="text-2xl font-bold text-red-600 mb-3">Terjadi Kesalahan!</h2>
-      <p className="text-slate-600 mb-6 leading-relaxed">
-        Gagal memuat daftar ekstrakurikuler. Silakan coba beberapa saat lagi.
-      </p>
+    <div className="rounded-xl border border-red-200 bg-red-50 p-6 dark:border-red-900 dark:bg-red-950/30">
+      <h2 className="text-lg font-semibold text-red-700 dark:text-red-400">
+        Data ekskul gagal dimuat
+      </h2>
+      <p className="mt-1 text-sm text-red-600 dark:text-red-300">{pesan}</p>
       <button
         onClick={() => reset()}
-        className="rounded-xl bg-gradient-to-r from-red-500 to-orange-500 px-6 py-3 text-base font-bold text-white hover:from-red-600 hover:to-orange-600 transition-all shadow-lg hover:shadow-xl transform hover:scale-105"
+        className="mt-4 rounded bg-red-600 px-4 py-2 text-white hover:bg-red-700"
       >
-        🔄 Coba Lagi
+        Coba lagi
       </button>
-    </main>
+    </div>
   );
 }
